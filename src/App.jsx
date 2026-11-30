@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import Plantoes from './pages/Plantoes'
 import Publicar from './pages/Publicar'
 import MeusPlantoes from './pages/MeusPlantoes'
+import DetalhePlantao from './pages/DetalhePlantao'
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Plantoes />} />
+          <Route path="/plantoes/:id" element={<DetalhePlantao />} />
           <Route path="/publicar" element={<Publicar />} />
           <Route path="/meus-plantoes" element={<MeusPlantoes />} />
         </Route>
