@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import { formatarData, formatarDistancia, formatarValor } from '../utils/formatar'
 
 export default function PlantaoCard({ plantao }) {
   return (
@@ -14,15 +13,15 @@ export default function PlantaoCard({ plantao }) {
       <h3 className="mt-1 text-lg font-bold">{plantao.hospital}</h3>
 
       <p className="font-bold">
-        {formatarData(plantao.data)} · {plantao.inicio} às {plantao.fim} ({plantao.duracaoHoras}h)
+        {plantao.data} · {plantao.horario}
       </p>
       <p>
         {plantao.especialidade} · {plantao.setor}
       </p>
-      <p className="text-neutral-500">{formatarDistancia(plantao.distanciaKm)} de você</p>
+      <p className="text-neutral-500">{plantao.distancia} de você</p>
 
       <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-        <p className="text-lg font-bold">{formatarValor(plantao.valor)}</p>
+        <p className="text-lg font-bold">{plantao.valor}</p>
         <Link
           to={`/plantoes/${plantao.id}`}
           className="bg-escala px-4 py-2 text-white hover:opacity-90"
