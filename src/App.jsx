@@ -1,7 +1,19 @@
+import { BrowserRouter, Route, Routes } from 'react-router'
+import Layout from './components/Layout'
+import Plantoes from './pages/Plantoes'
+import Publicar from './pages/Publicar'
+import MeusPlantoes from './pages/MeusPlantoes'
+
 export default function App() {
   return (
-    <main className="mx-auto max-w-5xl p-4">
-      <h1 className="text-2xl font-bold text-escala">escala</h1>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Plantoes />} />
+          <Route path="/publicar" element={<Publicar />} />
+          <Route path="/meus-plantoes" element={<MeusPlantoes />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
