@@ -1,23 +1,20 @@
-# Escala - protótipo em HTML e CSS
+# Escala
 
-Protótipo da plataforma de troca de plantões médicos (DSW2), feito só com HTML e CSS.
-
-Para abrir, basta abrir o `index.html` no navegador. Não precisa instalar nada.
+Plataforma de troca de plantões médicos (DSW2), em conversão de HTML/CSS para React + Tailwind.
 
 ## Membros
 Daniel Gidrão - 829511
 Lucas Martinez - 832627
 
-## Páginas
+## Como rodar
 
-| Arquivo | Página |
-|---|---|
-| `index.html` | Lista de plantões com busca e filtros |
-| `plantao.html` | Detalhe de um plantão e candidatura |
-| `publicar.html` | Formulário para publicar um plantão |
-| `meus-plantoes.html` | Plantões publicados e assumidos |
+```bash
+npm install
+npm run dev
+```
 
 ## Organização
 
-- `css/style.css`: estilo de todas as páginas
-- `favicon.svg`: ícone da aba
+- `src/`: aplicação React (Vite + Tailwind CSS)
+- `public/favicon.svg`: ícone da aba
+- `prototipo-html/`: protótipo original em HTML e CSS, mantido como referência durante a conversão

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-escala: #c8102e;
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+body {
+  @apply bg-neutral-100 text-neutral-800;
+}
