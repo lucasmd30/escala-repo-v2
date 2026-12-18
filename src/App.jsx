@@ -4,6 +4,7 @@ import Plantoes from './pages/Plantoes'
 import Publicar from './pages/Publicar'
 import MeusPlantoes from './pages/MeusPlantoes'
 import DetalhePlantao from './pages/DetalhePlantao'
+import Login from './pages/Login'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="/plantoes/:id" element={<DetalhePlantao />} />
           <Route path="/publicar" element={<Publicar />} />
           <Route path="/meus-plantoes" element={<MeusPlantoes />} />
+          <Route path="/login" element={<Login />} />
         </Route>
       </Routes>
     </BrowserRouter>

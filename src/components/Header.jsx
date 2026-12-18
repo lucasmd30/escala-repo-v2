@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useNavigate } from 'react-router'
+import { getMedicoLogado, sairMedico } from '../utils/utils'
 
 const links = [
   { to: '/', label: 'Plantões' },
@@ -8,7 +9,15 @@ const links = [
 ]
 
 export default function Header() {
+  const navigate = useNavigate()
+  const medico = getMedicoLogado()
   const [menuAberto, setMenuAberto] = useState(false)
+
+  function sair() {
+    sairMedico()
+    setMenuAberto(false)
+    navigate('/')
+  }
 
   return (
     <header className="bg-escala text-white">
@@ -39,6 +48,22 @@ export default function Header() {
               {label}
             </NavLink>
           ))}
+          {medico && (
+            <button onClick={sair} className="text-left hover:underline">
+              Sair ({medico.nome})
+            </button>
+          )}
+          {!medico && (
+            <NavLink
+              to="/login"
+              onClick={() => setMenuAberto(false)}
+              className={({ isActive }) =>
+                isActive ? 'font-bold underline' : 'hover:underline'
+              }
+            >
+              Entrar
+            </NavLink>
+          )}
         </nav>
       </div>
     </header>
